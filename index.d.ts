@@ -1,19 +1,4 @@
-export interface LinkedRefResolver {
-  fetchJson?: (key: string, context?: any, metadata?: object) => Promise<any>;
-  fetchObject?: (key: string, context?: any, metadata?: object) => Promise<any>;
-  fromJson?: (json: any, context?: any) => any;
-}
-
-export interface LinkedRefJSON {
-  __linkedRef: true;
-  type: string;
-  key: string;
-  uuid?: string;
-  id?: string;
-  metadata?: object;
-}
-
-export default class LinkedRef {
+declare class LinkedRef {
   readonly type: string;
   readonly key: string;
   readonly uuid: string;
@@ -21,15 +6,54 @@ export default class LinkedRef {
 
   constructor(type: string, key: string | number | bigint, metadata?: object);
 
-  toJSON(): LinkedRefJSON;
-  resolveJson(context?: any): Promise<any>;
-  resolve(context?: any): Promise<any>;
+  toJSON(): LinkedRef.LinkedRefJSON;
+  resolveJson(context?: unknown): Promise<unknown>;
+  resolve(context?: unknown): Promise<unknown>;
 
-  static isLinkedRef(value: any): boolean;
-  static from(value: any): LinkedRef;
-  static registerResolver(type: string, handlers: LinkedRefResolver): void;
+  static isLinkedRef(value: unknown): boolean;
+  static from(value: LinkedRef | LinkedRef.LinkedRefInput): LinkedRef;
+  static registerResolver(
+    type: string,
+    handlers: LinkedRef.LinkedRefResolver
+  ): void;
   static unregisterResolver(type: string): void;
   static listTypes(): string[];
 }
 
-export { LinkedRef };
+declare namespace LinkedRef {
+  export { LinkedRef };
+
+  export interface LinkedRefResolver {
+    fetchJson?: (
+      key: string,
+      context?: unknown,
+      metadata?: object
+    ) => Promise<unknown>;
+    fetchObject?: (
+      key: string,
+      context?: unknown,
+      metadata?: object
+    ) => Promise<unknown>;
+    fromJson?: (json: unknown, context?: unknown) => unknown;
+  }
+
+  export interface LinkedRefJSON {
+    __linkedRef: true;
+    type: string;
+    key: string;
+    uuid: string;
+    id: string;
+    metadata?: object;
+  }
+
+  export interface LinkedRefInput {
+    __linkedRef?: true;
+    type: string;
+    key?: string | number | bigint;
+    uuid?: string | number | bigint;
+    id?: string | number | bigint;
+    metadata?: object;
+  }
+}
+
+export = LinkedRef;

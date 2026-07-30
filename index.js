@@ -166,3 +166,9 @@ class LinkedRef {
 }
 
 module.exports = LinkedRef;
+module.exports.LinkedRef = LinkedRef;
+module.exports.isLinkedRef = LinkedRef.isLinkedRef;
+module.exports.from = LinkedRef.from;
+module.exports.registerResolver = LinkedRef.registerResolver;
+module.exports.unregisterResolver = LinkedRef.unregisterResolver;
+module.exports.listTypes = LinkedRef.listTypes;
